@@ -21,15 +21,15 @@ class AiTest{
                                      "..W.",
                                      ".B..",
                                      "....");
-        assertEquals(2, Evaluator.distance(board, Stone.BLACK));
-        assertEquals(3, Evaluator.distance(board, Stone.WHITE));
+        assertEquals(2, Evaluator.Distance(board, Stone.BLACK));
+        assertEquals(3, Evaluator.Distance(board, Stone.WHITE));
     }
 
     @Test
     void lAiCasualeSceglieUnaMossaLegale(){
         Game game = new Game(5);
         Strategy ai = new RandomStrategy();
-        Move mossa = ai.choose(game);
+        Move mossa = ai.Choose(game);
         assertEquals(MoveResult.OK, game.apply(mossa));
     }
 
@@ -47,7 +47,7 @@ class AiTest{
         game.play(4, 0);    // Bianco
 
         Strategy ai = new MiniMaxStrategy("prova", 1, 1, new Random(1));
-        Move mossa = ai.choose(game);
+        Move mossa = ai.Choose(game);
         assertEquals(4, mossa.getRow());
         assertEquals(2, mossa.getCol());
     }
